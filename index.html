@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Student Finance Tracker — Honore</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header role="banner">
+    <h1>Student Finance Tracker</h1>
+    <nav aria-label="Primary">
+      <button id="nav-dashboard">Dashboard</button>
+      <button id="nav-records">Records</button>
+      <button id="nav-add">Add</button>
+      <button id="nav-settings">Settings</button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section id="about" aria-labelledby="about-heading">
+      <h2 id="about-heading">About</h2>
+      <p>Purpose: track student expenses. Contact: <a href="https://github.com/honore-lab">honore-lab</a></p>
+    </section>
+
+    <section id="dashboard" aria-labelledby="dashboard-heading" hidden>
+      <h2 id="dashboard-heading">Dashboard</h2>
+      <div id="stats" role="region" aria-live="polite"></div>
+      <canvas id="trendChart" width="400" height="120" aria-hidden="true"></canvas>
+    </section>
+
+    <section id="records" aria-labelledby="records-heading" hidden>
+      <h2 id="records-heading">Records</h2>
+      <label for="regexSearch">Regex search</label>
+      <input id="regexSearch" type="text" placeholder="Type regex (try \\.\\d{2}\\b)" />
+      <label><input id="caseInsensitive" type="checkbox" checked /> Case-insensitive</label>
+      <table id="recordsTable" aria-describedby="records-desc">
+        <caption id="records-desc">Transactions table — sortable by Date, Title, Amount</caption>
+        <thead>
+          <tr>
+            <th data-sort="date">Date</th>
+            <th data-sort="description">Description</th>
+            <th data-sort="amount">Amount</th>
+            <th>Category</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section id="add" aria-labelledby="add-heading" hidden>
+      <h2 id="add-heading">Add / Edit Transaction</h2>
+      <form id="recordForm" novalidate>
+        <label for="desc">Description</label>
+        <input id="desc" name="description" required />
+        <label for="amount">Amount</label>
+        <input id="amount" name="amount" inputmode="decimal" required />
+        <label for="date">Date</label>
+        <input id="date" name="date" type="date" required />
+        <label for="category">Category</label>
+        <input id="category" name="category" required />
+        <input type="hidden" id="recordId" />
+        <div id="formErrors" role="status" aria-live="polite"></div>
+        <button type="submit">Save</button>
+      </form>
+    </section>
+
+    <section id="settings" aria-labelledby="settings-heading" hidden>
+      <h2 id="settings-heading">Settings</h2>
+      <label for="baseCurrency">Base currency</label>
+      <input id="baseCurrency" value="USD" />
+      <!-- Manual rates -->
+      <div id="importExport">
+        <button id="exportJSON">Export JSON</button>
+        <input id="importFile" type="file" accept=".json" />
+      </div>
+    </section>
+  </main>
+
+  <footer role="contentinfo">
+    <p>© Honore — Student Finance Tracker</p>
+  </footer>
+
+  <script type="module" src="scripts/app.js"></script>
+</body>
+</html>
