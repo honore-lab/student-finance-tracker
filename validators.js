@@ -1,11 +1,11 @@
 export const patterns = {
-  description: /^\S(?:.*\S)?$/,                 // no leading/trailing spaces
-  amount: /^(0|[1-9]\d*)(\.\d{1,2})?$/,         // numeric with 0-2 decimals
+  description: /^\S(?:.*\S)?$/,                 
+  amount: /^(0|[1-9]\d*)(\.\d{1,2})?$/,       
   date: /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/,
   category: /^[A-Za-z]+(?:[ -][A-Za-z]+)*$/
 };
 
-// advanced example: duplicate words
+
 export const advanced = {
   duplicateWord: /\b(\w+)\s+\1\b/i
 };

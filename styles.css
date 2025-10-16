@@ -12,12 +12,11 @@ header{display:flex;flex-direction:column;gap:8px}
 nav{display:flex;gap:8px;flex-wrap:wrap}
 button:focus, input:focus, select:focus {outline: var(--focus);}
 
-/* simple table */
+
 table{width:100%;border-collapse:collapse;margin-top:8px}
 th,td{padding:8px;border:1px solid #e5e5e5;text-align:left}
 th{background:#fff8e1;cursor:pointer}
 
-/* small screens (default mobile) */
 
 @media(min-width:768px){
   header{flex-direction:row;justify-content:space-between;align-items:center}

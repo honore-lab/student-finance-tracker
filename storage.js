@@ -23,6 +23,6 @@ export function exportJSON(data) {
 export async function importJSON(file) {
   const text = await file.text();
   const parsed = JSON.parse(text);
-  // validation left to validators.js
+  
   return parsed;
 }

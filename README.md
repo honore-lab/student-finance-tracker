@@ -1,4 +1,4 @@
-# 💰 Student Finance Tracker
+#  Student Finance Tracker
 
 A responsive, accessible web app that helps students track their spending, categorize transactions, and visualize their finances.  
 Built using **vanilla HTML, CSS, and JavaScript**, this app demonstrates clean modular design, regex validation, sorting, and persistence via `localStorage`.
